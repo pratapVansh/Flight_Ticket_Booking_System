@@ -1,0 +1,81 @@
+import { useRef, useState } from "react";
+import Cabin from "./components/Cabin.jsx";
+import FlightList from "./components/FlightList.jsx";
+import SearchBar from "./components/SearchBar.jsx";
+import { useFlights } from "./hooks/useFlights.js";
+
+function Headline({ flights, error, code }) {
+  if (error) return error;
+  if (!flights) return "Loading flights";
+  if (flights.length === 0) {
+    return code ? `No flight code contains “${code}”` : "No flights yet";
+  }
+  const left = flights.reduce((sum, flight) => sum + flight.available_seats, 0);
+  return (
+    <>
+      <span className="figure">{left.toLocaleString("en")}</span>{" "}
+      <span className="figure-label">
+        {left === 1 ? "seat" : "seats"} left on {flights.length}{" "}
+        {flights.length === 1 ? "flight" : "flights"}
+      </span>
+    </>
+  );
+}
+
+export default function App() {
+  const [search, setSearch] = useState("");
+  const searchInput = useRef(null);
+  const { flights, error, code, retry } = useFlights(search.trim());
+
+  function clearSearch() {
+    setSearch("");
+    searchInput.current.focus();
+  }
+
+  // The button disappears after a click, so move focus somewhere that stays.
+  function tryAgain() {
+    retry();
+    searchInput.current.focus();
+  }
+
+  return (
+    <main>
+      <header className="top">
+        <div className="headline">
+          <div role="status">
+            <h1 className={error ? "error" : undefined}>
+              <Headline flights={flights} error={error} code={code} />
+            </h1>
+          </div>
+          {error && (
+            <button type="button" className="button" onClick={tryAgain}>
+              Try again
+            </button>
+          )}
+          {flights?.length === 0 && code && (
+            <button type="button" className="button" onClick={clearSearch}>
+              Clear search
+            </button>
+          )}
+        </div>
+        <SearchBar
+          value={search}
+          onChange={setSearch}
+          onClear={clearSearch}
+          inputRef={searchInput}
+        />
+      </header>
+      {flights?.length > 0 && <FlightList flights={flights} />}
+      {!flights && !error && (
+        <div className="stage">
+          <Cabin total={100} loading />
+        </div>
+      )}
+      {(error || flights?.length === 0) && (
+        <div className="stage stage-dark" aria-hidden="true">
+          <Cabin total={100} sold={100} />
+        </div>
+      )}
+    </main>
+  );
+}

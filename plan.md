@@ -28,7 +28,7 @@
 **Day 2: SDK, frontend, scripts**
 
 - [x] Phase 8: Generate the Python SDK
-- [ ] Phase 9: Frontend, show and search flights
+- [x] Phase 9: Frontend, show and search flights
 - [ ] Phase 10: Frontend, book a seat
 - [ ] Phase 11: Frontend, cancel a booking
 - [ ] Phase 12: Windows scripts
@@ -226,8 +226,10 @@ flight-booking/
 │       ├── App.jsx
 │       ├── api.js              The only file that uses Axios
 │       ├── styles.css
+│       ├── fonts/              Archivo, stored locally
 │       ├── components/
 │       │   ├── SearchBar.jsx
+│       │   ├── Cabin.jsx           Draws a plane with its seats
 │       │   ├── FlightList.jsx
 │       │   ├── BookingForm.jsx
 │       │   ├── MyBookings.jsx
@@ -504,9 +506,9 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] `npm start` opens the page at `http://localhost:3000`
-- [ ] The seeded flights appear and search works
-- [ ] Stopping the API shows an error message, not a blank page
+- [x] `npm start` opens the page at `http://localhost:3000`
+- [x] The seeded flights appear and search works
+- [x] Stopping the API shows an error message, not a blank page
 
 **Commit:** `Add flight list and search`
 
