@@ -27,7 +27,7 @@
 
 **Day 2: SDK, frontend, scripts**
 
-- [ ] Phase 8: Generate the Python SDK
+- [x] Phase 8: Generate the Python SDK
 - [ ] Phase 9: Frontend, show and search flights
 - [ ] Phase 10: Frontend, book a seat
 - [ ] Phase 11: Frontend, cancel a booking
@@ -472,9 +472,9 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] `python sdk_demo.py` lists, books, and cancels
-- [ ] `from flight_sdk.api.flights_api import FlightsApi` works
-- [ ] `pytest` still passes
+- [x] `python sdk_demo.py` lists, books, and cancels
+- [x] `from flight_sdk.api.flights_api import FlightsApi` works
+- [x] `pytest` still passes
 
 **Commit:** `Generate Python SDK`
 
