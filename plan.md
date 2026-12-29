@@ -17,7 +17,7 @@
 
 **Day 1: backend**
 
-- [ ] Phase 1: Start the API
+- [x] Phase 1: Start the API
 - [ ] Phase 2: Create the database
 - [ ] Phase 3: Load sample data
 - [ ] Phase 4: Add and list flights
@@ -273,8 +273,8 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] `python main.py` starts with no errors
-- [ ] `http://localhost:8000/docs` opens
+- [x] `python main.py` starts with no errors
+- [x] `http://localhost:8000/docs` opens
 
 **Commit:** `Start FastAPI app`
 
