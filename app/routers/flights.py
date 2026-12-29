@@ -5,7 +5,8 @@ from pydantic import StringConstraints
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.schemas import FlightCreate, FlightRead
+from app.schemas import BookingCreate, BookingRead, FlightCreate, FlightRead, RowId
+from app.services import bookings as booking_service
 from app.services import flights as service
 
 router = APIRouter(prefix="/flights", tags=["flights"])
@@ -28,3 +29,15 @@ def list_flights(
     ] = None,
 ):
     return service.list_flights(db, code)
+
+
+@router.post(
+    "/{id}/book",
+    response_model=BookingRead,
+    status_code=201,
+    operation_id="book_flight",
+)
+def book_flight(
+    id: RowId, booking: BookingCreate, db: Annotated[Session, Depends(get_db)]
+):
+    return booking_service.book_seat(db, id, booking.passenger_name)

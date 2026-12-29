@@ -21,7 +21,7 @@
 - [x] Phase 2: Create the database
 - [x] Phase 3: Load sample data
 - [x] Phase 4: Add and list flights
-- [ ] Phase 5: Book a seat
+- [x] Phase 5: Book a seat
 - [ ] Phase 6: Cancel a booking
 - [ ] Phase 7: Finish error handling
 
@@ -390,10 +390,10 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] 100 bookings on a 100-seat flight pass and the 101st returns 409
-- [ ] 20 requests at the same time for one last seat give exactly 1 booking
-- [ ] A missing flight returns 404
-- [ ] `pytest` passes
+- [x] 100 bookings on a 100-seat flight pass and the 101st returns 409
+- [x] 20 requests at the same time for one last seat give exactly 1 booking
+- [x] A missing flight returns 404
+- [x] `pytest` passes
 
 **Commit:** `Add seat booking with overbooking protection`
 

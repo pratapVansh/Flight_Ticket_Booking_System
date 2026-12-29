@@ -1,6 +1,7 @@
 import uvicorn
 from fastapi import FastAPI
 
+from app.errors import AppError, handle_app_error
 from app.routers import flights
 
 app = FastAPI(
@@ -8,6 +9,7 @@ app = FastAPI(
     version="1.0.0",
     servers=[{"url": "http://localhost:8000"}],
 )
+app.add_exception_handler(AppError, handle_app_error)
 app.include_router(flights.router)
 
 if __name__ == "__main__":
