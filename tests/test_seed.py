@@ -1,10 +1,9 @@
 import sqlite3
 
 import pytest
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 
 from app import seed as seed_module
-from app.models import Base
 from app.seed import seed
 
 SEATS = text(
@@ -12,14 +11,6 @@ SEATS = text(
     "(SELECT COUNT(*) FROM bookings WHERE flight_id = flights.id) AS booked "
     "FROM flights"
 )
-
-
-@pytest.fixture
-def engine(tmp_path):
-    engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}")
-    Base.metadata.create_all(engine)
-    yield engine
-    engine.dispose()
 
 
 def rows(engine):

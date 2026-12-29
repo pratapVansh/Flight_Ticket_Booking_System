@@ -20,7 +20,7 @@
 - [x] Phase 1: Start the API
 - [x] Phase 2: Create the database
 - [x] Phase 3: Load sample data
-- [ ] Phase 4: Add and list flights
+- [x] Phase 4: Add and list flights
 - [ ] Phase 5: Book a seat
 - [ ] Phase 6: Cancel a booking
 - [ ] Phase 7: Finish error handling
@@ -358,9 +358,9 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] Both endpoints work in Swagger UI
-- [ ] Tests cover add, list, search, blank code, 0 seats, and a missing field
-- [ ] `pytest` passes
+- [x] Both endpoints work in Swagger UI
+- [x] Tests cover add, list, search, blank code, 0 seats, and a missing field
+- [x] `pytest` passes
 
 **Commit:** `Add create and list flight endpoints`
 
