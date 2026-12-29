@@ -48,3 +48,33 @@ def test_bad_input_takes_no_seat(client, flight_id, body):
 @pytest.mark.parametrize("bad_id", ["abc", 0, 2**63])
 def test_bad_flight_id(client, bad_id):
     assert book(client, bad_id).status_code == 422
+
+
+def test_cancel_frees_one_seat_once(client, flight_id):
+    client.post("/flights/", json={"code": "OTHER", "total_seats": 9})
+    first = book(client, flight_id).json()["id"]
+    book(client, flight_id)
+    assert seats(client) == [0, 9]
+
+    response = client.delete(f"/bookings/{first}")
+    assert response.status_code == 204
+    assert response.content == b""
+    assert seats(client) == [1, 9]
+
+    response = client.delete(f"/bookings/{first}")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Booking not found"}
+    assert seats(client) == [1, 9]
+
+
+def test_full_flight_can_be_booked_after_a_cancel(client, flight_id):
+    booking_ids = [book(client, flight_id).json()["id"] for _ in range(2)]
+    assert book(client, flight_id).status_code == 409
+    assert client.delete(f"/bookings/{booking_ids[0]}").status_code == 204
+    assert book(client, flight_id).status_code == 201
+    assert book(client, flight_id).status_code == 409
+
+
+@pytest.mark.parametrize("bad_id", ["abc", 0, 2**63])
+def test_bad_booking_id(client, bad_id):
+    assert client.delete(f"/bookings/{bad_id}").status_code == 422

@@ -1,4 +1,4 @@
-from sqlalchemy import update
+from sqlalchemy import delete, update
 from sqlalchemy.orm import Session
 
 from app.errors import FlightFullError, NotFoundError
@@ -22,3 +22,18 @@ def book_seat(db: Session, flight_id: int, passenger_name: str) -> Booking:
     db.commit()
     db.refresh(booking)
     return booking
+
+
+def cancel_booking(db: Session, booking_id: int) -> None:
+    # Delete first. Only the request that really removed the row gives a seat back.
+    flight_id = db.scalar(
+        delete(Booking).where(Booking.id == booking_id).returning(Booking.flight_id)
+    )
+    if flight_id is None:
+        raise NotFoundError("Booking not found")
+    db.execute(
+        update(Flight)
+        .where(Flight.id == flight_id)
+        .values(available_seats=Flight.available_seats + 1)
+    )
+    db.commit()

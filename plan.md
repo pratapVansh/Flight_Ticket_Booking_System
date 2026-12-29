@@ -22,7 +22,7 @@
 - [x] Phase 3: Load sample data
 - [x] Phase 4: Add and list flights
 - [x] Phase 5: Book a seat
-- [ ] Phase 6: Cancel a booking
+- [x] Phase 6: Cancel a booking
 - [ ] Phase 7: Finish error handling
 
 **Day 2: SDK, frontend, scripts**
@@ -414,10 +414,10 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] Canceling raises `available_seats` by one
-- [ ] Canceling the same booking twice gives 404 and adds no extra seat
-- [ ] A full flight can be booked again after one cancel
-- [ ] `pytest` passes
+- [x] Canceling raises `available_seats` by one
+- [x] Canceling the same booking twice gives 404 and adds no extra seat
+- [x] A full flight can be booked again after one cancel
+- [x] `pytest` passes
 
 **Commit:** `Add booking cancellation`
 
