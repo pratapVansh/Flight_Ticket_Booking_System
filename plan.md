@@ -19,7 +19,7 @@
 
 - [x] Phase 1: Start the API
 - [x] Phase 2: Create the database
-- [ ] Phase 3: Load sample data
+- [x] Phase 3: Load sample data
 - [ ] Phase 4: Add and list flights
 - [ ] Phase 5: Book a seat
 - [ ] Phase 6: Cancel a booking
@@ -333,9 +333,9 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] `python -m app.seed` loads the data
-- [ ] Running it again changes nothing
-- [ ] A test confirms the seat math for every seeded flight
+- [x] `python -m app.seed` loads the data
+- [x] Running it again changes nothing
+- [x] A test confirms the seat math for every seeded flight
 
 **Commit:** `Add seed data`
 
