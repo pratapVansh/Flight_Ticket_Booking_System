@@ -18,7 +18,7 @@
 **Day 1: backend**
 
 - [x] Phase 1: Start the API
-- [ ] Phase 2: Create the database
+- [x] Phase 2: Create the database
 - [ ] Phase 3: Load sample data
 - [ ] Phase 4: Add and list flights
 - [ ] Phase 5: Book a seat
@@ -306,9 +306,9 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] `flights.db` exists and has both tables
-- [ ] `alembic downgrade base`, then `alembic upgrade head`, both work
-- [ ] `pytest` passes
+- [x] `flights.db` exists and has both tables
+- [x] `alembic downgrade base`, then `alembic upgrade head`, both work
+- [x] `pytest` passes
 
 **Commit:** `Add database models and migration`
 
