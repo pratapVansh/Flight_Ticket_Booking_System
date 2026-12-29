@@ -5,7 +5,14 @@ from pydantic import StringConstraints
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.schemas import BookingCreate, BookingRead, FlightCreate, FlightRead, RowId
+from app.schemas import (
+    BookingCreate,
+    BookingRead,
+    ErrorResponse,
+    FlightCreate,
+    FlightRead,
+    RowId,
+)
 from app.services import bookings as booking_service
 from app.services import flights as service
 
@@ -36,6 +43,7 @@ def list_flights(
     response_model=BookingRead,
     status_code=201,
     operation_id="book_flight",
+    responses={404: {"model": ErrorResponse}, 409: {"model": ErrorResponse}},
 )
 def book_flight(
     id: RowId, booking: BookingCreate, db: Annotated[Session, Depends(get_db)]

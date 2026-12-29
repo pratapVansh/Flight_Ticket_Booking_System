@@ -23,7 +23,7 @@
 - [x] Phase 4: Add and list flights
 - [x] Phase 5: Book a seat
 - [x] Phase 6: Cancel a booking
-- [ ] Phase 7: Finish error handling
+- [x] Phase 7: Finish error handling
 
 **Day 2: SDK, frontend, scripts**
 
@@ -440,10 +440,10 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] Tests cover 404, 409, 422, 500, and 503
-- [ ] No response contains a stack trace
-- [ ] Swagger UI lists the errors for each endpoint
-- [ ] `pytest` passes
+- [x] Tests cover 404, 409, 422, 500, and 503
+- [x] No response contains a stack trace
+- [x] Swagger UI lists the errors for each endpoint
+- [x] `pytest` passes
 
 **Commit:** `Add consistent error handling`
 

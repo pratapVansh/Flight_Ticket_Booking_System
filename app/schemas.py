@@ -40,3 +40,7 @@ class BookingRead(BaseModel):
     id: int
     flight_id: int
     passenger_name: str
+
+
+class ErrorResponse(BaseModel):
+    detail: str
