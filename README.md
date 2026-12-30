@@ -1,14 +1,12 @@
 # Flight Ticket Booking System
 
-> **Status:** In progress. The steps below work once Phase 12 in `plan.md` is done. Delete this line in Phase 13.
-
 A web app to manage flights, book seats, and cancel bookings. A flight can never be overbooked.
 
 **Author:** Vansh Pratap Singh
 
 ## Features
 
-- Add flights and list them
+- List flights, and add them through the API
 - Search flights by code
 - Book a seat for a passenger
 - Cancel a booking and free the seat
@@ -45,7 +43,7 @@ Open the project folder and double-click `setupdev.bat`. You can also run it in 
 setupdev.bat
 ```
 
-It installs all packages, creates the database, and loads sample data. Wait for "Setup complete."
+It installs all packages, creates the database, and loads sample data. This takes a few minutes. Wait for "Setup complete."
 
 **2. Start the app**
 
@@ -206,6 +204,7 @@ flight-booking/
 ├── tests/                Backend tests
 ├── frontend/             React app
 ├── flight_sdk/           Generated Python SDK
+├── openapitools.json     Version of the SDK generator
 ├── sdk_demo.py           SDK example
 ├── setupdev.bat          Installs everything
 └── runapplication.bat    Starts everything
@@ -228,7 +227,9 @@ A few samples in the challenge don't work as written. Each one has a small fix.
 
 - The API has only the four endpoints in the challenge. The browser saves your booking IDs, so another browser won't list them.
 - Flight codes don't have to be unique.
-- SQLite can give the newest canceled booking's ID to the next booking. The table follows the challenge exactly, so this stays as is.
+- SQLite can give the newest canceled booking's ID to the next booking. The table follows the challenge exactly, so this stays as is. If a booking in **My bookings** was canceled somewhere else, its **Cancel** button can then cancel the new booking.
+- There are no logins. Anyone who can open the app can cancel any booking by its ID.
+- Swagger UI loads its page files from the internet. The app itself doesn't.
 
 ## Troubleshooting
 
