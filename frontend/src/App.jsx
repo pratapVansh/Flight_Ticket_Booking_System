@@ -3,6 +3,7 @@ import Cabin from "./components/Cabin.jsx";
 import FlightList from "./components/FlightList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import { useFlights } from "./hooks/useFlights.js";
+import { useSavedBookings } from "./hooks/useSavedBookings.js";
 
 function Headline({ flights, error, code }) {
   if (error) return error;
@@ -25,7 +26,8 @@ function Headline({ flights, error, code }) {
 export default function App() {
   const [search, setSearch] = useState("");
   const searchInput = useRef(null);
-  const { flights, error, code, retry } = useFlights(search.trim());
+  const { flights, error, code, retry, refresh } = useFlights(search.trim());
+  const { saveBooking } = useSavedBookings();
 
   function clearSearch() {
     setSearch("");
@@ -65,7 +67,9 @@ export default function App() {
           inputRef={searchInput}
         />
       </header>
-      {flights?.length > 0 && <FlightList flights={flights} />}
+      {flights?.length > 0 && (
+        <FlightList flights={flights} onBooked={saveBooking} onRefresh={refresh} />
+      )}
       {!flights && !error && (
         <div className="stage">
           <Cabin total={100} loading />

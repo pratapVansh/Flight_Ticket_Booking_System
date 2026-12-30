@@ -19,7 +19,12 @@ export function useFlights(code) {
           setState({ flights, error: null, code });
         } catch (error) {
           if (controller.signal.aborted) return;
-          setState({ flights: null, error: errorMessage(error), code });
+          // A failed refresh keeps the list, so a booking confirmation stays visible.
+          setState((old) =>
+            old.flights && old.code === code
+              ? old
+              : { flights: null, error: errorMessage(error), code },
+          );
         }
       },
       code ? 250 : 0,
@@ -30,10 +35,14 @@ export function useFlights(code) {
     };
   }, [code, attempt]);
 
-  function retry() {
-    setState(LOADING);
+  function refresh() {
     setAttempt((n) => n + 1);
   }
 
-  return { ...state, retry };
+  function retry() {
+    setState(LOADING);
+    refresh();
+  }
+
+  return { ...state, retry, refresh };
 }

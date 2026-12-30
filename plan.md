@@ -29,7 +29,7 @@
 
 - [x] Phase 8: Generate the Python SDK
 - [x] Phase 9: Frontend, show and search flights
-- [ ] Phase 10: Frontend, book a seat
+- [x] Phase 10: Frontend, book a seat
 - [ ] Phase 11: Frontend, cancel a booking
 - [ ] Phase 12: Windows scripts
 
@@ -531,9 +531,9 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] Booking lowers the seat count by one
-- [ ] The full flight shows "Flight is fully booked"
-- [ ] A blank name shows an error
+- [x] Booking lowers the seat count by one
+- [x] The full flight shows "Flight is fully booked"
+- [x] A blank name shows an error
 
 **Commit:** `Add seat booking form`
 
