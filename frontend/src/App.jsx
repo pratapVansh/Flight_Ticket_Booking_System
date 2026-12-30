@@ -1,6 +1,9 @@
 import { useRef, useState } from "react";
+import { cancelBooking } from "./api.js";
 import Cabin from "./components/Cabin.jsx";
+import CancelById from "./components/CancelById.jsx";
 import FlightList from "./components/FlightList.jsx";
+import MyBookings from "./components/MyBookings.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import { useFlights } from "./hooks/useFlights.js";
 import { useSavedBookings } from "./hooks/useSavedBookings.js";
@@ -27,7 +30,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const searchInput = useRef(null);
   const { flights, error, code, retry, refresh } = useFlights(search.trim());
-  const { saveBooking } = useSavedBookings();
+  const { bookings, saveBooking, removeBooking } = useSavedBookings();
 
   function clearSearch() {
     setSearch("");
@@ -38,6 +41,19 @@ export default function App() {
   function tryAgain() {
     retry();
     searchInput.current.focus();
+  }
+
+  async function cancel(bookingId) {
+    try {
+      await cancelBooking(bookingId);
+      removeBooking(bookingId);
+    } catch (problem) {
+      // Already gone from the database, so drop it from this browser too.
+      if (problem.response?.status === 404) removeBooking(bookingId);
+      throw problem;
+    } finally {
+      refresh();
+    }
   }
 
   return (
@@ -80,6 +96,10 @@ export default function App() {
           <Cabin total={100} sold={100} />
         </div>
       )}
+      <div className="bookings">
+        <MyBookings bookings={bookings} onCancel={cancel} />
+        <CancelById onCancel={cancel} />
+      </div>
     </main>
   );
 }

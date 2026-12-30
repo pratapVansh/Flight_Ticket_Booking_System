@@ -15,17 +15,24 @@ function read() {
 export function useSavedBookings() {
   const [bookings, setBookings] = useState(read);
 
-  function saveBooking(booking) {
-    // Read again, because another tab may have saved one. The database can reuse
-    // the ID of a canceled booking, so replace any old one with the same ID.
-    const next = [...read().filter((saved) => saved.id !== booking.id), booking];
+  function store(next) {
     setBookings(next);
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
     } catch {
-      // Storage is full or blocked. The seat is booked, so don't report a failure.
+      // Storage is full or blocked. The API call worked, so don't report a failure.
     }
   }
 
-  return { bookings, saveBooking };
+  // Both read again first, because another tab may have changed the list.
+  function removeBooking(id) {
+    store(read().filter((saved) => saved.id !== id));
+  }
+
+  function saveBooking(booking) {
+    // The database can reuse the ID of a canceled booking, so replace any old one.
+    store([...read().filter((saved) => saved.id !== booking.id), booking]);
+  }
+
+  return { bookings, saveBooking, removeBooking };
 }

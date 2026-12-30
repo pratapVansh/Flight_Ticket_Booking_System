@@ -30,7 +30,7 @@
 - [x] Phase 8: Generate the Python SDK
 - [x] Phase 9: Frontend, show and search flights
 - [x] Phase 10: Frontend, book a seat
-- [ ] Phase 11: Frontend, cancel a booking
+- [x] Phase 11: Frontend, cancel a booking
 - [ ] Phase 12: Windows scripts
 
 **Day 3: final checks**
@@ -554,9 +554,9 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] Canceling raises the seat count by one
-- [ ] The list is still there after a page refresh
-- [ ] An unknown ID shows "Booking not found"
+- [x] Canceling raises the seat count by one
+- [x] The list is still there after a page refresh
+- [x] An unknown ID shows "Booking not found"
 
 **Commit:** `Add booking cancellation to frontend`
 
