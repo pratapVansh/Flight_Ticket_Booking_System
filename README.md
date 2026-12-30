@@ -11,6 +11,8 @@ A web app to manage flights, book seats, and cancel bookings. A flight can never
 - Book a seat for a passenger
 - Cancel a booking and free the seat
 - Reject any booking on a full flight
+- See seat counts update on their own, within 5 seconds of a change in another tab
+- Compare flights with a bar of seats sold and seats left
 - Use the API from Python with a generated SDK
 
 ## Tech stack
@@ -94,6 +96,8 @@ npm start
 2. Click **Book** and enter the passenger name.
 3. Your booking appears under **My bookings**.
 4. Click **Cancel** to free the seat. You can also cancel by booking ID.
+
+To see live updates, open the app in two tabs and book a seat in one. The page asks the API for new counts about every 5 seconds.
 
 To see the overbooking rule, try to book the sample flight that is already full.
 

@@ -9,8 +9,7 @@ import { useFlights } from "./hooks/useFlights.js";
 import { useSavedBookings } from "./hooks/useSavedBookings.js";
 
 function Headline({ flights, error, code }) {
-  if (error) return error;
-  if (!flights) return "Loading flights";
+  if (!flights) return error ?? "Loading flights";
   if (flights.length === 0) {
     return code ? `No flight code contains “${code}”` : "No flights yet";
   }
@@ -61,11 +60,14 @@ export default function App() {
       <header className="top">
         <div className="headline">
           <div role="status">
-            <h1 className={error ? "error" : undefined}>
+            <h1 className={error && !flights ? "error" : undefined}>
               <Headline flights={flights} error={error} code={code} />
             </h1>
+            {error && flights && (
+              <p className="stale error">{error}. These numbers may be out of date.</p>
+            )}
           </div>
-          {error && (
+          {error && !flights && (
             <button type="button" className="button" onClick={tryAgain}>
               Try again
             </button>
@@ -91,7 +93,7 @@ export default function App() {
           <Cabin total={100} loading />
         </div>
       )}
-      {(error || flights?.length === 0) && (
+      {((error && !flights) || flights?.length === 0) && (
         <div className="stage stage-dark" aria-hidden="true">
           <Cabin total={100} sold={100} />
         </div>

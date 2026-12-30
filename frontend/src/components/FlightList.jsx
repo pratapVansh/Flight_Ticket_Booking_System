@@ -1,6 +1,7 @@
 import { useState } from "react";
 import BookingForm from "./BookingForm.jsx";
 import Cabin from "./Cabin.jsx";
+import SeatBar from "./SeatBar.jsx";
 
 export default function FlightList({ flights, onBooked, onRefresh }) {
   const [openId, setOpenId] = useState(null);
@@ -25,15 +26,17 @@ export default function FlightList({ flights, onBooked, onRefresh }) {
                 <>
                   <strong>{flight.available_seats}</strong>{" "}
                   {flight.available_seats === 1 ? "seat left" : "seats left"}
+                  <span className="sold">of {flight.total_seats}</span>
                 </>
               ) : (
-                <strong>Full</strong>
+                <>
+                  <strong>Full</strong>{" "}
+                  <span className="sold">No seats left</span>
+                </>
               )}
-              <span className="sold">
-                {sold} sold of {flight.total_seats}
-              </span>
             </p>
             <Cabin total={flight.total_seats} sold={sold} />
+            <SeatBar sold={sold} left={flight.available_seats} />
             {/* Stays on for a full flight, so the API can answer. */}
             <button
               id={`book-${flight.id}`}

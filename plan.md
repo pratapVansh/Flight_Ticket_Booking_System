@@ -36,7 +36,7 @@
 **Day 3: final checks**
 
 - [x] Phase 13: README and full test on a fresh copy
-- [ ] Phase 14: Bonus features
+- [x] Phase 14: Bonus features
 
 ---
 
@@ -647,8 +647,8 @@ Tools create these later, so they aren't in the folder yet:
 
 **Done when**
 
-- [ ] A booking in one browser tab shows up in another within 5 seconds
-- [ ] The bars match the seat numbers
+- [x] A booking in one browser tab shows up in another within 5 seconds
+- [x] The bars match the seat numbers
 
 **Commit:** `Add live seat counts and seat chart`
 
