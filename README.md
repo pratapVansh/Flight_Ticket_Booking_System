@@ -76,8 +76,8 @@ Backend:
 ```bat
 python -m venv env
 env\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head
+python -m pip install -r requirements.txt
+python -m alembic upgrade head
 python -m app.seed
 python main.py
 ```
@@ -152,7 +152,7 @@ If no row changes, the booking is rejected. Two people can't take the last seat,
 
 ```bat
 env\Scripts\activate
-pytest
+python -m pytest
 ```
 
 The tests use a temporary database. They never change `flights.db`.
@@ -220,6 +220,8 @@ A few samples in the challenge don't work as written. Each one has a small fix.
 | `runapplication.bat` | `python main.py` never exits, so the frontend never starts | The backend opens in its own window |
 | `npm install` and `npm start` in `.bat` files | The script stops after npm runs | Added `call` before `npm` |
 | `setupdev.bat` | It doesn't load `seed_data.sql` | Added a seed step |
+| `pip` and `alembic` in `setupdev.bat` | Windows can block `pip.exe` and `alembic.exe`, because they are unsigned | Run them as `python -m pip` and `python -m alembic` |
+| Both `.bat` files | They carry on after an error | They stop and show a message |
 | SDK command | The package gets the name `openapi_client` | Added `--package-name flight_sdk` |
 
 ## Known limits
@@ -234,6 +236,7 @@ A few samples in the challenge don't work as written. Each one has a small fix.
 |---|---|
 | `python` is not recognized | Install Python again and check **Add Python to PATH** |
 | `npm` is not recognized | Install Node.js, then open a new window |
+| "An Application Control policy has blocked this file" | Put `python -m` in front of the command, such as `python -m pip` |
 | Port 8000 or 3000 is in use | Close the other program that uses it |
 | The app says it can't reach the server | Check that the backend window is still open |
 | You want fresh sample data | Stop the app, delete `flights.db`, and run `setupdev.bat` again |

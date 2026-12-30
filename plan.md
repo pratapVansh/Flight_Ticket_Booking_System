@@ -31,7 +31,7 @@
 - [x] Phase 9: Frontend, show and search flights
 - [x] Phase 10: Frontend, book a seat
 - [x] Phase 11: Frontend, cancel a booking
-- [ ] Phase 12: Windows scripts
+- [x] Phase 12: Windows scripts
 
 **Day 3: final checks**
 
@@ -579,12 +579,13 @@ Tools create these later, so they aren't in the folder yet:
 | `python main.py`, then `npm start` | The backend never exits, so the frontend never starts | Open the backend in its own window with `start` |
 | `npm install` in a `.bat` file | npm is a batch file too. Without `call`, the script stops there | Use `call npm install` and `call npm start` |
 | `setupdev.bat` | Never loads `seed_data.sql` | Add `python -m app.seed` after `alembic upgrade head` |
+| `pip` and `alembic` in `setupdev.bat` | Windows can block the unsigned `pip.exe` and `alembic.exe` | Use `python -m pip` and `python -m alembic` |
 
 **Done when**
 
-- [ ] `setupdev.bat` ends with "Setup complete."
-- [ ] `runapplication.bat` starts both the backend and the frontend
-- [ ] Running `setupdev.bat` twice causes no errors
+- [x] `setupdev.bat` ends with "Setup complete."
+- [x] `runapplication.bat` starts both the backend and the frontend
+- [x] Running `setupdev.bat` twice causes no errors
 
 **Commit:** `Add setup and run scripts`
 
