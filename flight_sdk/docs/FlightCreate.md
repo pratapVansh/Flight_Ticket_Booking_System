@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | **str** |  | 
 **total_seats** | **int** |  | 
+**details** | [**FlightDetailsCreate**](FlightDetailsCreate.md) |  | [optional] 
 
 ## Example
 

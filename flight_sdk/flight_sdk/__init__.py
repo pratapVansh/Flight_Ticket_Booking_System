@@ -40,6 +40,8 @@ __all__ = [
     "BookingRead",
     "ErrorResponse",
     "FlightCreate",
+    "FlightDetailsCreate",
+    "FlightDetailsRead",
     "FlightRead",
 ]
 
@@ -70,5 +72,7 @@ from flight_sdk.models.booking_create import BookingCreate as BookingCreate
 from flight_sdk.models.booking_read import BookingRead as BookingRead
 from flight_sdk.models.error_response import ErrorResponse as ErrorResponse
 from flight_sdk.models.flight_create import FlightCreate as FlightCreate
+from flight_sdk.models.flight_details_create import FlightDetailsCreate as FlightDetailsCreate
+from flight_sdk.models.flight_details_read import FlightDetailsRead as FlightDetailsRead
 from flight_sdk.models.flight_read import FlightRead as FlightRead
 

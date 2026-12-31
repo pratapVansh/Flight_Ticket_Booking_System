@@ -17,5 +17,7 @@ from flight_sdk.models.booking_create import BookingCreate
 from flight_sdk.models.booking_read import BookingRead
 from flight_sdk.models.error_response import ErrorResponse
 from flight_sdk.models.flight_create import FlightCreate
+from flight_sdk.models.flight_details_create import FlightDetailsCreate
+from flight_sdk.models.flight_details_read import FlightDetailsRead
 from flight_sdk.models.flight_read import FlightRead
 

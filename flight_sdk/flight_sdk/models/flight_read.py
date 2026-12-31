@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from flight_sdk.models.flight_details_read import FlightDetailsRead
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +32,10 @@ class FlightRead(BaseModel):
     code: StrictStr
     total_seats: StrictInt
     available_seats: StrictInt
-    __properties: ClassVar[List[str]] = ["id", "code", "total_seats", "available_seats"]
+    details: Optional[FlightDetailsRead]
+    seat_columns: List[List[StrictStr]]
+    taken_seats: List[StrictStr]
+    __properties: ClassVar[List[str]] = ["id", "code", "total_seats", "available_seats", "details", "seat_columns", "taken_seats"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +76,14 @@ class FlightRead(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of details
+        if self.details:
+            _dict['details'] = self.details.to_dict()
+        # set to None if details (nullable) is None
+        # and model_fields_set contains the field
+        if self.details is None and "details" in self.model_fields_set:
+            _dict['details'] = None
+
         return _dict
 
     @classmethod
@@ -87,7 +99,10 @@ class FlightRead(BaseModel):
             "id": obj.get("id"),
             "code": obj.get("code"),
             "total_seats": obj.get("total_seats"),
-            "available_seats": obj.get("available_seats")
+            "available_seats": obj.get("available_seats"),
+            "details": FlightDetailsRead.from_dict(obj["details"]) if obj.get("details") is not None else None,
+            "seat_columns": obj.get("seat_columns"),
+            "taken_seats": obj.get("taken_seats")
         })
         return _obj
 

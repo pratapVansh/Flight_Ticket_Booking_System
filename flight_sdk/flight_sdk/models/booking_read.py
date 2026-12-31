@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,8 @@ class BookingRead(BaseModel):
     id: StrictInt
     flight_id: StrictInt
     passenger_name: StrictStr
-    __properties: ClassVar[List[str]] = ["id", "flight_id", "passenger_name"]
+    seat_number: Optional[StrictStr]
+    __properties: ClassVar[List[str]] = ["id", "flight_id", "passenger_name", "seat_number"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +72,11 @@ class BookingRead(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if seat_number (nullable) is None
+        # and model_fields_set contains the field
+        if self.seat_number is None and "seat_number" in self.model_fields_set:
+            _dict['seat_number'] = None
+
         return _dict
 
     @classmethod
@@ -85,7 +91,8 @@ class BookingRead(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "flight_id": obj.get("flight_id"),
-            "passenger_name": obj.get("passenger_name")
+            "passenger_name": obj.get("passenger_name"),
+            "seat_number": obj.get("seat_number")
         })
         return _obj
 

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **id** | **int** |  | 
 **flight_id** | **int** |  | 
 **passenger_name** | **str** |  | 
+**seat_number** | **str** |  | 
 
 ## Example
 

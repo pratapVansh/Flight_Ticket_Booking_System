@@ -6,6 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **passenger_name** | **str** |  | 
+**seat_number** | **str** |  | [optional] 
+**request_id** | **str** |  | [optional] 
 
 ## Example
 

@@ -1,7 +1,6 @@
 .github/workflows/python.yml
 .gitignore
 .gitlab-ci.yml
-.openapi-generator-ignore
 .travis.yml
 README.md
 docs/BookingCreate.md
@@ -9,6 +8,8 @@ docs/BookingRead.md
 docs/BookingsApi.md
 docs/ErrorResponse.md
 docs/FlightCreate.md
+docs/FlightDetailsCreate.md
+docs/FlightDetailsRead.md
 docs/FlightRead.md
 docs/FlightsApi.md
 flight_sdk/__init__.py
@@ -24,6 +25,8 @@ flight_sdk/models/booking_create.py
 flight_sdk/models/booking_read.py
 flight_sdk/models/error_response.py
 flight_sdk/models/flight_create.py
+flight_sdk/models/flight_details_create.py
+flight_sdk/models/flight_details_read.py
 flight_sdk/models/flight_read.py
 flight_sdk/py.typed
 flight_sdk/rest.py
@@ -34,11 +37,4 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_booking_create.py
-test/test_booking_read.py
-test/test_bookings_api.py
-test/test_error_response.py
-test/test_flight_create.py
-test/test_flight_read.py
-test/test_flights_api.py
 tox.ini

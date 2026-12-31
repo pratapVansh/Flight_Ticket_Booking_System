@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,9 @@ class BookingCreate(BaseModel):
     BookingCreate
     """ # noqa: E501
     passenger_name: Annotated[str, Field(min_length=1, strict=True, max_length=100)]
-    __properties: ClassVar[List[str]] = ["passenger_name"]
+    seat_number: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=5)]] = None
+    request_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = None
+    __properties: ClassVar[List[str]] = ["passenger_name", "seat_number", "request_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -70,6 +72,16 @@ class BookingCreate(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if seat_number (nullable) is None
+        # and model_fields_set contains the field
+        if self.seat_number is None and "seat_number" in self.model_fields_set:
+            _dict['seat_number'] = None
+
+        # set to None if request_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.request_id is None and "request_id" in self.model_fields_set:
+            _dict['request_id'] = None
+
         return _dict
 
     @classmethod
@@ -82,7 +94,9 @@ class BookingCreate(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "passenger_name": obj.get("passenger_name")
+            "passenger_name": obj.get("passenger_name"),
+            "seat_number": obj.get("seat_number"),
+            "request_id": obj.get("request_id")
         })
         return _obj
 

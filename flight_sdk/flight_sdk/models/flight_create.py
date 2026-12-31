@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from flight_sdk.models.flight_details_create import FlightDetailsCreate
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +31,8 @@ class FlightCreate(BaseModel):
     """ # noqa: E501
     code: Annotated[str, Field(min_length=1, strict=True, max_length=10)]
     total_seats: Annotated[int, Field(le=1000, strict=True, ge=1)]
-    __properties: ClassVar[List[str]] = ["code", "total_seats"]
+    details: Optional[FlightDetailsCreate] = None
+    __properties: ClassVar[List[str]] = ["code", "total_seats", "details"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +73,14 @@ class FlightCreate(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of details
+        if self.details:
+            _dict['details'] = self.details.to_dict()
+        # set to None if details (nullable) is None
+        # and model_fields_set contains the field
+        if self.details is None and "details" in self.model_fields_set:
+            _dict['details'] = None
+
         return _dict
 
     @classmethod
@@ -84,7 +94,8 @@ class FlightCreate(BaseModel):
 
         _obj = cls.model_validate({
             "code": obj.get("code"),
-            "total_seats": obj.get("total_seats")
+            "total_seats": obj.get("total_seats"),
+            "details": FlightDetailsCreate.from_dict(obj["details"]) if obj.get("details") is not None else None
         })
         return _obj
 

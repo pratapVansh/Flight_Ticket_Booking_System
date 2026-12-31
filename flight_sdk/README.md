@@ -89,6 +89,7 @@ All URIs are relative to *http://localhost:8000*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *BookingsApi* | [**cancel_booking**](docs/BookingsApi.md#cancel_booking) | **DELETE** /bookings/{id} | Cancel Booking
+*BookingsApi* | [**get_booking**](docs/BookingsApi.md#get_booking) | **GET** /bookings/{id} | Get Booking
 *FlightsApi* | [**book_flight**](docs/FlightsApi.md#book_flight) | **POST** /flights/{id}/book | Book Flight
 *FlightsApi* | [**create_flight**](docs/FlightsApi.md#create_flight) | **POST** /flights/ | Create Flight
 *FlightsApi* | [**list_flights**](docs/FlightsApi.md#list_flights) | **GET** /flights/ | List Flights
@@ -100,6 +101,8 @@ Class | Method | HTTP request | Description
  - [BookingRead](docs/BookingRead.md)
  - [ErrorResponse](docs/ErrorResponse.md)
  - [FlightCreate](docs/FlightCreate.md)
+ - [FlightDetailsCreate](docs/FlightDetailsCreate.md)
+ - [FlightDetailsRead](docs/FlightDetailsRead.md)
  - [FlightRead](docs/FlightRead.md)
 
 

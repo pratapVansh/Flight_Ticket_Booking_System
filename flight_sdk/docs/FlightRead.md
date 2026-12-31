@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **code** | **str** |  | 
 **total_seats** | **int** |  | 
 **available_seats** | **int** |  | 
+**details** | [**FlightDetailsRead**](FlightDetailsRead.md) |  | 
+**seat_columns** | **List[List[str]]** |  | 
+**taken_seats** | **List[str]** |  | 
 
 ## Example
 
