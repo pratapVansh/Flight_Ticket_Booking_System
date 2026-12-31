@@ -1,12 +1,8 @@
-export default function SeatBar({ sold, total }) {
+// Shows the share of seats left.
+export default function SeatBar({ left, total }) {
   return (
-    <div className="seat-bar">
-      <div className="seat-bar-track" aria-hidden="true">
-        <span style={{ width: `${(100 * (total - sold)) / total}%` }} />
-      </div>
-      <p>
-        {sold} of {total} sold
-      </p>
+    <div className="seat-bar" aria-hidden="true">
+      <span style={{ width: `${(100 * left) / total}%` }} />
     </div>
   );
 }

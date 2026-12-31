@@ -1,36 +1,43 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cancelBooking } from "./api.js";
-import BookingPanel from "./components/BookingPanel.jsx";
+import BookingPage from "./components/BookingPage.jsx";
 import CancelById from "./components/CancelById.jsx";
-import FlightFilters from "./components/FlightFilters.jsx";
-import FlightList, { LoadingRows } from "./components/FlightList.jsx";
 import Header from "./components/Header.jsx";
 import MyBookings from "./components/MyBookings.jsx";
-import SearchBar from "./components/SearchBar.jsx";
-import { flightStatus } from "./flightStatus.js";
+import Notice from "./components/Notice.jsx";
+import Results from "./components/Results.jsx";
+import SearchCard from "./components/SearchCard.jsx";
+import { useConfirmBooking } from "./hooks/useConfirmBooking.js";
 import { useFlights } from "./hooks/useFlights.js";
+import { useFlightSearch } from "./hooks/useFlightSearch.js";
 import { useSavedBookings } from "./hooks/useSavedBookings.js";
 
-const byCode = (a, b) =>
-  a.code.localeCompare(b.code, "en", { numeric: true }) || a.id - b.id;
-const SORTS = {
-  code: byCode,
-  most: (a, b) => b.available_seats - a.available_seats || byCode(a, b),
-  fewest: (a, b) => a.available_seats - b.available_seats || byCode(a, b),
-};
-
-const viewFromHash = () =>
-  window.location.hash === "#bookings" ? "bookings" : "flights";
+// #bookings, #book/12 for flight 12, or anything else for the flight list.
+function viewFromHash() {
+  const { hash } = window.location;
+  const flightId = Number(hash.match(/^#book\/(\d+)$/)?.[1]);
+  if (flightId) return { name: "book", flightId };
+  return { name: hash === "#bookings" ? "bookings" : "flights" };
+}
 
 function useView() {
   const [view, setView] = useState(viewFromHash);
+  const current = useRef(view);
   useEffect(() => {
     function onChange() {
-      flushSync(() => setView(viewFromHash()));
+      const last = current.current;
+      current.current = viewFromHash();
+      flushSync(() => setView(current.current));
       window.scrollTo(0, 0);
+      // Back from a booking, return to that flight's card.
+      if (last.name === "book" && current.current.name === "flights") {
+        document.getElementById(`book-${last.flightId}`)?.focus();
+      }
       // The link that was clicked may be gone, so give the focus a new place.
-      if (document.activeElement === document.body) document.querySelector("main").focus();
+      if (document.activeElement === document.body) {
+        document.querySelector("main").focus({ preventScroll: true });
+      }
     }
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
@@ -38,78 +45,61 @@ function useView() {
   return view;
 }
 
-function resultCount(flights, visible, error) {
-  if (!flights) return error ? "No flights to show" : "Loading flights";
-  const noun = flights.length === 1 ? "flight" : "flights";
-  return visible.length === flights.length
-    ? `${flights.length} ${noun}`
-    : `${visible.length} of ${flights.length} ${noun}`;
-}
-
-function Notice({ title, children, action, onAction }) {
-  return (
-    <div className="panel notice">
-      <h3>{title}</h3>
-      <p>{children}</p>
-      {action && (
-        <button type="button" className="button" onClick={onAction}>
-          {action}
-        </button>
-      )}
-    </div>
-  );
-}
-
 export default function App() {
   const view = useView();
-  const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("all");
-  const [sort, setSort] = useState("code");
-  const [booking, setBooking] = useState(null); // The flight in the booking panel.
-  const searchInput = useRef(null);
-  const allFilter = useRef(null);
-  const { flights, error, code, retry, refresh } = useFlights(search.trim());
-  const { bookings, saveBooking, removeBooking } = useSavedBookings();
+  const results = useRef(null);
+  const { flights, error, retry, refresh } = useFlights();
+  const search = useFlightSearch(flights);
+  const saved = useSavedBookings(flights);
+  const { attempt, pending, confirm, forget, forgetBooked } = useConfirmBooking(
+    saved.saveBooking,
+    refresh,
+  );
 
-  // The panel follows live updates. If its flight leaves the list, it keeps the last one.
-  const latest = flights?.find((flight) => flight.id === booking?.id);
-  if (latest && latest !== booking) setBooking(latest);
-  // The Back button can change the view while the panel is open.
-  if (booking && view !== "flights") setBooking(null);
+  const flight = flights?.find(({ id }) => id === view.flightId);
 
-  const visible = (flights ?? [])
-    .filter((flight) => filter === "all" || flightStatus(flight) === filter)
-    .sort(SORTS[sort]);
+  // This flight's page shows its own attempt. Elsewhere, a line on top does.
+  const onItsPage = view.name === "book" && attempt?.flightId === view.flightId;
 
-  function clearSearch() {
-    setSearch("");
-    searchInput.current.focus();
+  // A finished booking shows once. After leaving the page, it is under My bookings.
+  useEffect(() => forgetBooked, [view]);
+
+  useEffect(() => {
+    if (view.name !== "bookings") return;
+    saved.checkBookings();
+    return saved.clearRemoved;
+  }, [view.name]);
+
+  // Runs after every render, so it always checks with the newest flights.
+  useEffect(() => {
+    const onShow = () => !document.hidden && saved.checkBookings();
+    document.addEventListener("visibilitychange", onShow);
+    return () => document.removeEventListener("visibilitychange", onShow);
+  });
+
+  // The results already follow every change. This brings them into view.
+  function showResults() {
+    results.current.focus({ preventScroll: true });
+    results.current.closest("section").scrollIntoView();
   }
 
-  // These buttons disappear after a click, so move focus somewhere that stays.
+  // The button disappears after a click, so move focus somewhere that stays.
   function tryAgain() {
     retry();
-    searchInput.current.focus();
+    document.querySelector("main").focus();
   }
 
-  function resetFilter() {
-    setFilter("all");
-    allFilter.current.focus();
-  }
-
-  function closePanel() {
-    setBooking(null);
-    // The row may be filtered out by now.
-    (document.getElementById(`book-${booking.id}`) ?? allFilter.current).focus();
-  }
-
+  // Returns null, or why there was nothing to cancel.
   async function cancel(bookingId) {
     try {
+      const reason = await saved.checkBooking(bookingId);
+      if (reason) return reason;
       await cancelBooking(bookingId);
-      removeBooking(bookingId);
+      saved.removeBooking(bookingId);
+      return null;
     } catch (problem) {
       // Already gone from the database, so drop it from this browser too.
-      if (problem.response?.status === 404) removeBooking(bookingId);
+      if (problem.response?.status === 404) saved.removeBooking(bookingId);
       throw problem;
     } finally {
       refresh();
@@ -118,79 +108,89 @@ export default function App() {
 
   return (
     <>
-      <Header view={view} bookingCount={bookings.length} />
-      {view === "flights" ? (
+      <Header view={view.name} bookingCount={saved.bookings.length} />
+      <div role="status">
+        {attempt && !onItsPage && (
+          <p className="wrap attempt">
+            {pending &&
+              (attempt.status === "unconfirmed"
+                ? `We couldn’t confirm seat ${attempt.seat} on ${attempt.flightCode}. The server isn’t responding. `
+                : `Still confirming seat ${attempt.seat} on ${attempt.flightCode}. `)}
+            {attempt.status === "booked" &&
+              `Seat ${attempt.seat} on ${attempt.flightCode} is booked. The ticket is under My bookings. `}
+            {attempt.message &&
+              `Seat ${attempt.seat} on ${attempt.flightCode} was not booked. ${attempt.message}. `}
+            {pending ? (
+              <a className="link-button" href={`#book/${attempt.flightId}`}>
+                View
+              </a>
+            ) : (
+              <button type="button" className="link-button" onClick={forget}>
+                Close
+              </button>
+            )}
+          </p>
+        )}
+      </div>
+      {view.name === "flights" && (
         <main tabIndex={-1}>
-          <SearchBar
-            value={search}
-            onChange={setSearch}
-            onClear={clearSearch}
-            inputRef={searchInput}
+          <SearchCard search={search} onSubmit={showResults} />
+          <Results
+            flights={flights}
+            error={error}
+            onRetry={tryAgain}
+            search={search}
+            headingRef={results}
           />
-          <section className="wrap" aria-labelledby="results">
-            <div className="results-bar">
-              <div role="status">
-                <h2 id="results">{resultCount(flights, visible, error)}</h2>
-              </div>
-              <FlightFilters
-                filter={filter}
-                onFilter={setFilter}
-                sort={sort}
-                onSort={setSort}
-                allRef={allFilter}
-              />
-            </div>
-            <div role="alert">
-              {error && flights && (
-                <p className="stale">
-                  {error}. These seat counts may be out of date. Trying again.
-                </p>
-              )}
-            </div>
-            {!flights && !error && <LoadingRows />}
-            {!flights && error && (
-              <Notice title={error} action="Try again" onAction={tryAgain}>
-                Check that the backend window is still open.
-              </Notice>
-            )}
-            {flights?.length === 0 && code && (
-              <Notice
-                title={`No flight code contains “${code}”`}
-                action="Clear search"
-                onAction={clearSearch}
-              >
-                Check the code, or search for a shorter part of it.
-              </Notice>
-            )}
-            {flights?.length === 0 && !code && (
-              <Notice title="No flights yet">Flights added through the API appear here.</Notice>
-            )}
-            {flights?.length > 0 && visible.length === 0 && (
-              <Notice
-                title="No flights match this filter"
-                action="Show all flights"
-                onAction={resetFilter}
-              >
-                Seat counts change as people book and cancel.
-              </Notice>
-            )}
-            {visible.length > 0 && <FlightList flights={visible} onBook={setBooking} />}
-          </section>
-          {booking && (
-            <BookingPanel
-              flight={booking}
-              onBooked={saveBooking}
-              onRefresh={refresh}
-              onClose={closePanel}
+        </main>
+      )}
+      {view.name === "book" && (
+        <main tabIndex={-1}>
+          {flight ? (
+            <BookingPage
+              key={flight.id}
+              flight={flight}
+              error={error}
+              attempt={onItsPage ? attempt : null}
+              ownSeats={saved.bookings
+                .filter((ticket) => ticket.flightId === flight.id)
+                .map((ticket) => ticket.seatNumber)}
+              otherPending={pending && !onItsPage}
+              onConfirm={confirm}
+              onForget={forget}
             />
+          ) : (
+            <div className="wrap booking">
+              {flights && (
+                <Notice
+                  title="This flight doesn’t exist"
+                  action="See all flights"
+                  onAction={() => (window.location.hash = "#flights")}
+                >
+                  The link may be old.
+                </Notice>
+              )}
+              {!flights && error && (
+                <Notice title={error} action="Try again" onAction={tryAgain}>
+                  Check that the backend window is still open. This page keeps trying.
+                </Notice>
+              )}
+              {!flights && !error && <p role="status">Loading seats</p>}
+            </div>
           )}
         </main>
-      ) : (
+      )}
+      {view.name === "bookings" && (
         <main className="wrap bookings" tabIndex={-1}>
-          <MyBookings bookings={bookings} onCancel={cancel} />
+          <MyBookings bookings={saved.bookings} removed={saved.removed} onCancel={cancel} />
           <CancelById onCancel={cancel} />
         </main>
       )}
+      <footer className="footer">
+        <p className="wrap">
+          <strong>Sample data</strong> These are not real flights, and no payment is taken.
+        </p>
+      </footer>
     </>
   );
 }

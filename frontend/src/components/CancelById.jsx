@@ -30,8 +30,12 @@ export default function CancelById({ onCancel }) {
   async function cancel() {
     setBusy(true);
     try {
-      await onCancel(askId);
-      setMessage({ text: `Booking ${askId} canceled` });
+      const problem = await onCancel(askId);
+      setMessage(
+        problem
+          ? { text: `Nothing was canceled. Ticket ${askId} was removed: ${problem}.`, failed: true }
+          : { text: `Booking ${askId} canceled` },
+      );
       setId("");
     } catch (error) {
       setMessage({ text: errorMessage(error), failed: true });

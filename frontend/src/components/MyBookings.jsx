@@ -4,7 +4,7 @@ import { errorMessage } from "../api.js";
 import BoardingPass from "./BoardingPass.jsx";
 import ConfirmCancel from "./ConfirmCancel.jsx";
 
-export default function MyBookings({ bookings, onCancel }) {
+export default function MyBookings({ bookings, removed, onCancel }) {
   const [askId, setAskId] = useState(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null);
@@ -18,8 +18,12 @@ export default function MyBookings({ bookings, onCancel }) {
   async function cancel(id) {
     setBusy(true);
     try {
-      await onCancel(id);
-      setMessage({ text: `Booking ${id} canceled` });
+      const problem = await onCancel(id);
+      setMessage(
+        problem
+          ? { text: `Nothing was canceled. Ticket ${id} was removed: ${problem}.`, failed: true }
+          : { text: `Booking ${id} canceled` },
+      );
     } catch (error) {
       setMessage({ text: errorMessage(error), failed: true });
     }
@@ -36,8 +40,20 @@ export default function MyBookings({ bookings, onCancel }) {
       <p className={message?.failed ? "message error" : "message"} role="status">
         {message?.text}
       </p>
+      <div role="alert">
+        {removed.length > 0 && (
+          <ul className="removed">
+            {removed.map(({ id, flightCode, seatNumber, reason }) => (
+              <li key={id}>
+                Ticket {id} ({flightCode}
+                {seatNumber && `, seat ${seatNumber}`}) was removed: {reason}.
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       {bookings.length === 0 ? (
-        <div className="panel notice">
+        <div className="card notice">
           <h2>No bookings yet</h2>
           <p>Seats you book in this browser appear here.</p>
           <a className="button" href="#flights">
@@ -46,31 +62,27 @@ export default function MyBookings({ bookings, onCancel }) {
         </div>
       ) : (
         <ul className="passes">
-          {bookings.toReversed().map(({ id, flightCode, passengerName }) => (
-            <li key={id}>
-              <BoardingPass
-                flightCode={flightCode}
-                passengerName={passengerName}
-                bookingId={id}
-              >
-                {askId === id ? (
+          {bookings.toReversed().map((booking) => (
+            <li key={booking.id}>
+              <BoardingPass booking={booking}>
+                {askId === booking.id ? (
                   <ConfirmCancel
-                    bookingId={id}
+                    bookingId={booking.id}
                     busy={busy}
-                    onConfirm={() => cancel(id)}
+                    onConfirm={() => cancel(booking.id)}
                     onKeep={() => {
                       flushSync(() => ask(null));
-                      document.getElementById(`cancel-${id}`).focus();
+                      document.getElementById(`cancel-${booking.id}`).focus();
                     }}
                   />
                 ) : (
                   <button
-                    id={`cancel-${id}`}
+                    id={`cancel-${booking.id}`}
                     type="button"
                     className="button button-quiet"
-                    aria-label={`Cancel booking ${id} for ${passengerName}`}
+                    aria-label={`Cancel booking ${booking.id} for ${booking.passengerName}`}
                     disabled={busy}
-                    onClick={() => ask(id)}
+                    onClick={() => ask(booking.id)}
                   >
                     Cancel
                   </button>
