@@ -8,6 +8,7 @@ A web app to manage flights, book seats, and cancel bookings. A flight can never
 
 - List flights, and add them through the API
 - Search flights by code
+- Filter flights by available, almost full, or full, and sort them
 - Book a seat for a passenger
 - Cancel a booking and free the seat
 - Reject any booking on a full flight
@@ -93,9 +94,10 @@ npm start
 ## How to use the app
 
 1. Search for a flight by its code.
-2. Click **Book** and enter the passenger name.
-3. Your booking appears under **My bookings**.
-4. Click **Cancel** to free the seat. You can also cancel by booking ID.
+2. Use the filter buttons and the sort menu to narrow the list. "Almost full" means 20% of the seats or fewer are left.
+3. Click **Book**, enter the passenger name, and click **Confirm booking**. You get a ticket with a booking ID.
+4. Open **My bookings** at the top to see your tickets.
+5. Click **Cancel**, then **Yes, cancel**, to free the seat. On the same page, you can also cancel by booking ID.
 
 To see live updates, open the app in two tabs and book a seat in one. The page asks the API for new counts about every 5 seconds.
 
