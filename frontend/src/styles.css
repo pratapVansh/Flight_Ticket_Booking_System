@@ -7,15 +7,20 @@
 }
 
 :root {
-  --sky: #dce9ee;
-  --ink: #0a2a3a;
-  --ink-raised: #123c50;
-  --quiet: #3f5f6e;
-  --rule: #a9c2cc;
-  --light: #ffb81c; /* Only for seats that are left. */
-  --sold: #6f93a3;
+  --page: #f3f7f9;
+  --panel: #fff;
+  --navy: #0a2a3a;
+  --quiet: #4a6472;
+  --rule: #d8e3e8;
+  --edge: #7590a0; /* Control borders. 3:1 on white. */
+  --link: #0b5cd5; /* Only for things people can click. */
+  --link-dark: #084aae;
+  --link-pale: #e7effc;
+  --seat: #ffb81c; /* Only for seats that are left. */
   --error: #a3211b;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --error-pale: #fbe6e4;
+  --radius: 8px;
+  --radius-panel: 12px;
 }
 
 * {
@@ -23,172 +28,379 @@
   margin: 0;
 }
 
+html {
+  overflow-y: scroll; /* Always there, so filtering never shifts the page. */
+}
+
 body {
-  background: var(--sky);
-  color: var(--ink);
-  font-family: "Archivo", "Arial", sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.4;
+  background: var(--page);
+  color: var(--navy);
+  font: 400 16px/1.5 "Archivo", "Arial", sans-serif;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
-main {
-  max-width: 90rem;
-  margin: 0 auto;
-  padding: clamp(2rem, 6vw, 5.5rem) var(--gutter) 5rem;
-}
-
 :focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
 }
 
-/* Top */
-
-.top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
-  gap: 2rem 4rem;
-  align-items: end;
-  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+/* These only take focus from code, so they need no ring. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
-h1 {
-  font-size: clamp(2rem, 4.4vw, 3.75rem);
-  font-stretch: 115%;
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+.wrap {
+  width: 100%;
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-.error {
-  color: var(--error);
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.figure {
-  display: block;
-  font-size: clamp(6rem, 17vw, 15rem);
-  font-stretch: 125%;
-  font-weight: 900;
-  line-height: 0.76;
-  letter-spacing: -0.035em;
-  margin-left: -0.04em;
-  font-variant-numeric: lining-nums;
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
 }
 
-.figure-label {
-  display: block;
-  margin-top: 1.5rem;
-  font-size: clamp(1.375rem, 2.4vw, 2rem);
-  font-stretch: 100%;
+/* Controls */
+
+.button,
+.chip,
+.link-button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
   font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.headline .button {
-  margin-top: 1.75rem;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
 }
 
 .button {
-  min-height: 3rem;
-  padding: 0 1.5rem;
-  border: 2px solid var(--ink);
-  border-radius: 0.75rem;
-  background: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  background: var(--link);
   color: #fff;
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background-color 160ms, color 160ms;
+  text-decoration: none;
+}
+
+.button:active {
+  background: var(--navy);
 }
 
 .button-quiet {
+  border-color: var(--link);
   background: transparent;
-  color: var(--ink);
+  color: var(--link);
 }
 
-/* Touch screens keep hover styles after a tap, so skip them there. */
-@media (hover: hover) {
-  .button:hover {
-    background: transparent;
-    color: var(--ink);
-  }
-
-  .button-quiet:hover {
-    background: var(--ink);
-    color: #fff;
-  }
+.button-quiet:active {
+  background: var(--link);
+  color: #fff;
 }
 
 .button:disabled {
-  border-color: var(--quiet);
   background: var(--quiet);
   color: #fff;
   cursor: wait;
 }
 
-.search label,
-.booking label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
+.link-button {
+  padding: 0 12px;
+  background: none;
+  color: var(--link);
 }
 
-.search-box {
+.link-button:active {
+  background: var(--link-pale);
+}
+
+/* Touch screens keep hover styles after a tap, so skip them there. */
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--link-dark);
+  }
+
+  .button-quiet:hover:not(:disabled) {
+    background: var(--link-pale);
+  }
+
+  .link-button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .chip:hover {
+    border-color: var(--link);
+  }
+
+  .header nav a:hover {
+    background: var(--link-pale);
+  }
+
+  .search:hover {
+    border-color: var(--link);
+  }
+
+  .sort select:hover,
+  .text-input:hover {
+    border-color: var(--link);
+  }
+
+  .close:hover {
+    background: var(--link-pale);
+  }
+}
+
+/* Header */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2; /* Above the search field, which sits above the plane. */
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.header-row {
   display: flex;
   align-items: center;
-  height: 4rem;
-  border: 2px solid var(--ink);
-  border-radius: 0.875rem;
-  background: #fff;
-  transition: box-shadow 160ms;
+  justify-content: space-between;
+  height: 63px;
 }
 
-.search-box:hover {
-  box-shadow: 0 0 0 2px var(--ink);
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-stretch: 120%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-.search-box:has(input:focus-visible) {
-  box-shadow: 0 0 0 3px var(--sky), 0 0 0 6px var(--ink);
+.header nav {
+  display: flex;
+  gap: 8px;
+  height: 100%;
+}
+
+.header nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms;
+}
+
+.header nav a:focus-visible {
+  outline-offset: -3px;
+}
+
+.header nav a:active {
+  background: var(--link-pale);
+}
+
+.header nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--link);
+}
+
+.nav-count {
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--link-pale);
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* Search */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 236px;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.hero h1 {
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 40px;
+  font-stretch: 120%;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.search {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 560px;
+  height: 68px;
+  padding: 0 12px 0 20px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+  transition: border-color 150ms;
+}
+
+.search:has(input:focus-visible) {
+  border-color: var(--link);
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.search label {
+  display: block;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .search input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0 1.25rem;
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 1.5rem;
-  font-stretch: 112%;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
   outline: none; /* The box around it shows the focus ring. */
 }
 
-.search-clear {
-  align-self: stretch;
-  padding: 0 1.25rem;
-  border: 0;
-  border-radius: 0.75rem;
-  background: none;
+.search input::placeholder {
   color: var(--quiet);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.hero-plane {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 96px);
+  width: 960px;
+  transform: translateY(-50%);
+}
+
+.hero-plane .seat-left {
+  fill: #6f9bb0;
+}
+
+.cabin {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Results bar */
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0 12px;
+}
+
+.results-bar h2 {
+  min-width: 96px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 0 16px;
+  border-color: var(--rule);
+  background: var(--panel);
+  color: var(--link);
+}
+
+.chip:active,
+.chip[aria-pressed="true"] {
+  border-color: var(--link);
+  background: var(--link);
+  color: #fff;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.sort label {
+  color: var(--quiet);
+}
+
+.sort select {
+  height: 44px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: inherit;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 150ms;
 }
 
-.search-clear:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.search-clear:focus-visible {
-  outline-offset: -5px;
+.stale {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--error-pale);
+  color: var(--error);
+  font-weight: 600;
 }
 
 /* Flights */
@@ -199,375 +411,669 @@ h1 {
 }
 
 .flight {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 9rem;
-  gap: 1rem 2rem;
-  padding: 2.25rem 0;
-  border-top: 2px solid var(--rule);
+  grid-template-columns: 184px 128px minmax(0, 1fr) 128px 96px;
+  gap: 0 24px;
+  align-items: center;
+  min-height: 92px;
+  padding: 12px 24px;
 }
 
-.flight .cabin {
-  grid-area: 1 / 2 / 3 / 3;
-  align-self: center;
+.flight + .flight {
+  border-top: 1px solid var(--rule);
 }
 
-.flight .code {
-  grid-row: 1 / 3;
-  align-self: center;
+.flight > :not(.flight-changed) {
+  position: relative;
 }
 
-.flight > .button {
-  grid-area: 2 / 3;
-  align-self: start;
-  justify-self: end;
+.flight-changed {
+  position: absolute;
+  inset: 0;
+  background: #dcebf2;
+  opacity: 0;
+  animation: changed 1.4s;
 }
 
 .code {
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
-  font-stretch: 122%;
-  font-weight: 850;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
+  font-size: 24px;
+  font-stretch: 120%;
+  font-weight: 800;
+  line-height: 28px;
+  letter-spacing: -0.03em;
 }
 
 .code-long {
-  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
-  font-stretch: 100%;
-  letter-spacing: -0.02em;
+  font-size: 18px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
 }
 
-.count {
-  grid-area: 1 / 3;
-  align-self: end;
+.status {
+  justify-self: start;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-size: 14px;
   font-weight: 600;
-  text-align: right;
+  line-height: 28px;
+  white-space: nowrap;
 }
 
-.count strong {
-  display: block;
-  font-size: 3.25rem;
-  font-stretch: 118%;
-  font-weight: 850;
-  line-height: 1;
-  letter-spacing: -0.045em;
+.status-available {
+  background: #e3f3ea;
+  color: #17663f;
 }
 
-.sold {
-  display: block;
-  color: var(--quiet);
-  font-weight: 450;
+.status-almost-full {
+  background: #fff1d1;
+  color: #7a4a00;
 }
 
-/* Share of seats sold */
-
-.seat-bar {
-  grid-area: 3 / 2;
-  min-width: 0;
+.status-full {
+  background: var(--error-pale);
+  color: var(--error);
 }
 
+/* Navy is sold, amber is left. The navy edge keeps the amber visible on white. */
 .seat-bar-track {
   display: flex;
-  gap: 2px;
-  height: 1.125rem;
-  padding: 4px;
-  border-radius: 0.5rem;
-  background: var(--ink);
+  justify-content: flex-end;
+  height: 10px;
+  overflow: hidden;
+  border: 2px solid var(--navy);
+  border-radius: 5px;
+  background: var(--navy);
 }
 
 .seat-bar-track span {
-  min-width: 3px; /* One seat of 1,000 still shows. */
-  flex-basis: 0;
-  border-radius: 3px;
-  transition: flex-grow 400ms ease-out;
+  background: var(--seat);
+  transition: width 250ms ease-out;
 }
 
-.bar-sold {
-  background: var(--sold);
+.seat-bar p {
+  margin-top: 4px;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 20px;
 }
 
-.bar-left {
-  background: var(--light);
+.seats-left {
+  color: var(--quiet);
+  text-align: right;
 }
 
-.seat-bar-key {
-  display: flex;
-  line-height: 1.25rem;
-  justify-content: space-between;
-  margin-top: 0.375rem;
-  font-weight: 600;
+.seats-left strong {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 700;
 }
 
-.seat-bar-key span {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+/* Loading rows wait 200ms, so a fast answer never flashes them. */
+.loading {
+  animation: appear 150ms 200ms both;
 }
 
-.seat-bar-key span::before {
-  content: "";
-  box-sizing: border-box;
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 3px solid var(--ink);
+.loading .flight > * {
+  width: 100%;
+  height: 20px;
+  min-height: 0;
   border-radius: 4px;
+  background: #e4ecf0;
 }
 
-.key-sold::before {
-  background: var(--sold);
+.loading .flight .button {
+  height: 44px;
+  border-radius: var(--radius);
 }
 
-.key-left::before {
-  background: var(--light);
+.notice {
+  padding: 56px 24px;
+  text-align: center;
 }
 
-.stale {
-  margin-top: 1rem;
+.notice h2,
+.notice h3 {
+  font-size: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.notice p {
+  margin-top: 4px;
+  color: var(--quiet);
+}
+
+.notice .button {
+  margin-top: 20px;
+}
+
+/* Forms */
+
+label {
   font-weight: 600;
 }
 
-/* Booking */
-
-.booking {
-  grid-area: 4 / 2 / 5 / 4;
-  max-width: 40rem;
-  margin-top: 1rem;
+.sort label,
+.search label {
+  font-weight: 400;
 }
 
-.booking-fields {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.booking input {
-  flex: 1;
-  min-width: 0;
-  height: 3.5rem;
-  padding: 0 1.125rem;
-  border: 2px solid var(--ink);
-  border-radius: 0.75rem;
-  background: #fff;
+.text-input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--panel);
   color: inherit;
   font: inherit;
-  font-size: 1.25rem;
-  font-weight: 600;
+  transition: border-color 150ms;
 }
 
-.booking input[aria-invalid] {
+.text-input[aria-invalid] {
   border-color: var(--error);
 }
 
-.booking-message {
-  min-height: 1.5rem; /* Holds the space, so a message doesn't move the page. */
-  margin-top: 0.75rem;
+.message {
+  min-height: 24px;
+  font-weight: 600;
+}
+
+.error {
+  color: var(--error);
+}
+
+/* Booking panel */
+
+.booking-panel {
+  width: 440px;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--page);
+  color: inherit;
+  box-shadow: 0 0 40px rgb(10 42 58 / 32%);
+  overscroll-behavior: contain;
+  animation: from-right 250ms ease-out;
+}
+
+.booking-panel::backdrop {
+  background: rgb(10 42 58 / 56%);
+  animation: appear 250ms;
+}
+
+.panel-body {
+  min-height: 100%;
+  padding: 12px 24px 24px;
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.panel-top h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--link);
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.close:active {
+  background: var(--link-pale);
+}
+
+.panel-flight {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.panel-flight .seats-left {
+  flex: none;
+}
+
+.panel-cabin {
+  margin: 12px 0 8px;
+  padding: 20px 12px;
+  border-radius: var(--radius-panel);
+  background: var(--navy);
+}
+
+.panel-cabin .cabin {
+  height: 160px;
+}
+
+.cabin-body {
+  fill: #1d4a60;
+}
+
+.cockpit {
+  fill: var(--navy);
+}
+
+.seat-sold {
+  fill: #6f93a3;
+}
+
+.seat-left {
+  fill: var(--seat);
+}
+
+.hint {
+  margin-bottom: 20px;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.booking-panel .text-input {
+  margin-top: 4px;
+}
+
+.booking-panel .message {
+  margin: 4px 0 8px;
+}
+
+.booking-panel form .button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.panel-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.panel-actions .button {
+  min-height: 48px;
+}
+
+/* Tickets. The notches show the page color, so a ticket always sits on it. */
+
+.pass {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+
+.pass dt {
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pass dd {
+  margin: 0;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.booking-message strong {
-  font-stretch: 118%;
-  font-weight: 850;
+.pass dd.code {
+  font-weight: 800;
 }
+
+.pass-main,
+.pass-stub {
+  padding: 20px 24px;
+}
+
+.pass-main {
+  display: grid;
+  gap: 16px;
+}
+
+.pass-stub {
+  position: relative;
+  border-top: 2px dashed var(--edge);
+}
+
+.pass-stub::before,
+.pass-stub::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--page);
+}
+
+.pass-stub::after {
+  right: -11px;
+  left: auto;
+}
+
+.booking-panel .pass-main {
+  background: var(--navy);
+  color: #fff;
+}
+
+.booking-panel .pass-main dt {
+  color: #b9ccd6;
+}
+
+.pass .pass-id {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* My bookings */
 
 .bookings {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.bookings h1 {
+  font-size: 32px;
+  font-stretch: 120%;
+  font-weight: 800;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+}
+
+.bookings > section > .message {
+  margin: 4px 0 8px;
+}
+
+.passes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
-  gap: 3rem 4rem;
-  align-items: start;
-  margin-top: 3rem;
-  padding-top: 3rem;
-  border-top: 6px solid var(--ink);
-}
-
-.bookings h2 {
-  width: fit-content;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-stretch: 115%;
-  font-weight: 850;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-}
-
-.bookings h2:focus {
-  outline: none; /* Focus lands here only after a cancel. It isn't a control. */
-}
-
-.cancel-by-id {
-  grid-area: auto;
-  margin-top: 0;
-}
-
-.saved {
-  margin-top: 0.75rem;
+  gap: 12px;
   padding: 0;
   list-style: none;
 }
 
-.saved li {
-  display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto;
-  gap: 0.25rem 1.5rem;
-  align-items: center;
-  padding: 1rem 0;
-  border-top: 2px solid var(--rule);
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.saved-code {
-  font-size: 1.375rem;
-  font-stretch: 118%;
-  font-weight: 850;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-}
-
-.saved-name {
+.confirm p {
+  flex-basis: 100%;
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
-/* Cabin */
-
-.cabin {
-  display: block;
-  /* One scale for every plane, so a bigger flight looks bigger. */
-  width: calc(var(--length) * var(--scale, 0.85) * 1px);
-  max-width: 100%;
-  height: auto;
+.cancel-by-id {
+  max-width: 440px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
 }
 
-.cabin-body {
-  fill: var(--ink);
-  transition: fill 240ms;
+.cancel-fields {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
 }
 
-.cockpit {
-  fill: var(--sky);
+.cancel-fields .button {
+  flex: none;
+  min-height: 48px;
 }
 
-.seat-sold {
-  fill: none;
-  stroke: var(--sold);
-  stroke-width: 1.25;
-  vector-effect: non-scaling-stroke; /* Stays visible on small planes. */
+.cancel-by-id .confirm {
+  margin-top: 12px;
 }
 
-.seat-left {
-  fill: var(--light);
-  animation: light-up 260ms calc(var(--place) * 420ms) both ease-out;
+.cancel-by-id .message {
+  margin-top: 4px;
 }
 
-.cabin-loading .seat-left {
-  fill: var(--sold);
-  animation: scan 1.6s calc(var(--place) * 900ms) infinite both ease-in-out;
-}
+/* On wide screens, tickets in the list tear on the side. */
+@media (min-width: 721px) {
+  .passes .pass {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 368px;
+  }
 
-@media (hover: hover) {
-  .flight:hover .cabin-body {
-    fill: var(--ink-raised);
+  .passes .pass-main {
+    grid-template-columns: 184px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .passes .pass-stub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 0;
+    border-left: 2px dashed var(--edge);
+  }
+
+  .passes .pass-stub::after {
+    top: auto;
+    right: auto;
+    bottom: -11px;
+    left: -11px;
   }
 }
 
-@keyframes light-up {
+@keyframes from-right {
   from {
-    opacity: 0.12;
+    transform: translateX(100%);
   }
 }
 
-@keyframes scan {
-  0%,
-  60%,
-  100% {
-    opacity: 0.25;
+@keyframes from-bottom {
+  from {
+    transform: translateY(100%);
   }
-  25% {
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Holds, then fades for 250ms. */
+@keyframes changed {
+  0%,
+  82% {
     opacity: 1;
   }
 }
 
-.stage {
-  padding-top: 2.25rem;
-  border-top: 2px solid var(--rule);
-}
-
-.stage .cabin {
-  width: 100%;
-}
-
 /* Small screens */
 
-@media (max-width: 56rem) {
-  .top {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 960px) {
+  .hero-plane {
+    display: none;
+  }
+
+  .results-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .filters {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 16px;
+    font-stretch: 100%;
+    gap: 6px;
+  }
+
+  .header nav {
+    gap: 0;
+    margin-right: -8px;
+  }
+
+  .header nav a {
+    padding: 0 8px;
+  }
+
+  .header nav a[aria-current]::after {
+    inset: auto 8px 0;
+  }
+
+  .hero {
+    height: auto;
+    padding: 20px 0 24px;
+  }
+
+  .hero h1 {
+    margin-bottom: 16px;
+    font-size: 28px;
+  }
+
+  .search {
+    height: 64px;
+    padding-left: 16px;
+    gap: 12px;
+  }
+
+  .sort label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .chip {
+    padding: 0 12px;
+  }
+
+  .booking-panel {
+    width: 100%;
+    height: fit-content;
+    max-height: calc(100dvh - 24px);
+    margin: auto 0 0;
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+    animation-name: from-bottom;
+  }
+
+  .panel-body {
+    padding: 8px 16px 16px;
+  }
+
+  .panel-cabin .cabin {
+    height: 120px;
+  }
+
+  .bookings {
+    padding-top: 24px;
+  }
+
+  .bookings h1 {
+    font-size: 28px;
+  }
+
+  .pass-main,
+  .pass-stub {
+    padding: 16px;
+  }
+
+  .passes .pass-main {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+
+  .passes .pass-stub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
   }
 
   .flight {
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    padding: 1.75rem 0 2rem;
+    gap: 8px 16px;
+    padding: 16px;
   }
 
-  .flight .cabin {
-    --scale: 0.55;
-    grid-area: 2 / 1 / 3 / 3;
+  .status {
+    justify-self: end;
   }
 
-  .flight .code {
-    grid-row: 1;
-    align-self: start;
+  .seats-left {
+    grid-area: 2 / 1;
+    text-align: left;
+  }
+
+  .flight .button {
+    grid-area: 2 / 2;
+    justify-self: end;
+    width: 88px;
   }
 
   .seat-bar {
+    display: flex;
     grid-area: 3 / 1 / 4 / 3;
+    align-items: center;
+    gap: 12px;
   }
 
-  .flight > .button {
-    grid-area: 4 / 1 / 5 / 3;
-    justify-self: stretch;
+  .seat-bar-track {
+    flex: 1;
   }
 
-  .bookings {
-    grid-template-columns: minmax(0, 1fr);
+  .seat-bar p {
+    margin: 0;
   }
 
-  .saved li {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .loading .flight .code,
+  .loading .flight .seats-left {
+    width: 50%;
   }
 
-  .saved-name {
-    grid-area: 2 / 1;
+  .loading .flight .button,
+  .loading .flight .status {
+    width: 88px;
   }
 
-  .saved .button {
-    grid-area: 1 / 2 / 3 / 3;
-  }
-
-  .flight .booking {
-    grid-area: 5 / 1 / 6 / 3;
-    margin-top: 0;
-  }
-
-  .booking-fields {
-    flex-direction: column;
-  }
-
-  .booking input {
-    flex: none;
-  }
-
-  .count {
-    grid-area: 1 / 2;
-  }
-
-  .count strong {
-    font-size: 2.25rem;
+  .loading .flight .code {
+    height: 28px;
   }
 }
 
+/* Keeps the delays, so loading rows still wait. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
   }
 }

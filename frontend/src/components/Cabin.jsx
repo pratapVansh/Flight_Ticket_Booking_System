@@ -42,7 +42,7 @@ function layout(total) {
   const tail = height * 1.5;
   const rows = Math.ceil(total / offsets.length);
   const tailStart = nose + rows * PITCH;
-  return { offsets, height, wing, nose, tail, rows, tailStart, length: tailStart + tail };
+  return { offsets, height, wing, nose, tail, tailStart, length: tailStart + tail };
 }
 
 function Aircraft({ height: h, wing, nose, tail, tailStart, length }) {
@@ -87,18 +87,18 @@ function Aircraft({ height: h, wing, nose, tail, tailStart, length }) {
   );
 }
 
-export default function Cabin({ total, sold = 0, loading = false }) {
+export default function Cabin({ total, sold = 0 }) {
   const plane = layout(total);
-  const { offsets, height, wing, nose, rows, length } = plane;
+  const { offsets, height, wing, nose, length } = plane;
   const across = offsets.length;
 
   let soldPath = "";
-  const litRows = Array(rows).fill("");
+  let leftPath = "";
   for (let seat = 0; seat < total; seat++) {
     const row = Math.floor(seat / across);
     const path = seatPath(nose + row * PITCH, offsets[seat % across]);
     if (seat < sold) soldPath += path;
-    else litRows[row] += path;
+    else leftPath += path;
   }
 
   const left = total - sold;
@@ -106,24 +106,14 @@ export default function Cabin({ total, sold = 0, loading = false }) {
 
   return (
     <svg
-      className={loading ? "cabin cabin-loading" : "cabin"}
+      className="cabin"
       viewBox={`0 ${-wing} ${length} ${height + 2 * wing}`}
-      style={{ "--length": length }}
-      {...(loading ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
+      role="img"
+      aria-label={label}
     >
       <Aircraft {...plane} />
       {soldPath && <path className="seat-sold" d={soldPath} />}
-      {litRows.map(
-        (path, row) =>
-          path && (
-            <path
-              key={row}
-              className="seat-left"
-              style={{ "--place": row / rows }}
-              d={path}
-            />
-          ),
-      )}
+      {leftPath && <path className="seat-left" d={leftPath} />}
     </svg>
   );
 }
