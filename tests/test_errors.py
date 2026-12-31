@@ -100,6 +100,7 @@ def test_cors_allows_only_the_frontend(client):
         ("post", "/flights/", {"201", "422", "500", "503"}),
         ("get", "/flights/", {"200", "422", "500", "503"}),
         ("post", "/flights/{id}/book", {"201", "404", "409", "422", "500", "503"}),
+        ("get", "/bookings/{id}", {"200", "404", "422", "500", "503"}),
         ("delete", "/bookings/{id}", {"204", "404", "422", "500", "503"}),
     ],
 )

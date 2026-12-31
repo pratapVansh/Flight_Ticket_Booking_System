@@ -2,6 +2,7 @@
 cd /d "%~dp0"
 
 echo Setting up backend...
+if not exist .env copy .env.example .env >nul || goto failed
 python -m venv env || goto failed
 call env\Scripts\activate || goto failed
 rem "python -m" because Windows can block pip.exe and alembic.exe, which are unsigned.
@@ -11,6 +12,7 @@ python -m app.seed || goto failed
 
 echo Setting up frontend...
 cd frontend
+if not exist .env copy .env.example .env >nul || goto failed
 call npm install || goto failed
 cd ..
 

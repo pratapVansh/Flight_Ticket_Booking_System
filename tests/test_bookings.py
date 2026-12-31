@@ -20,7 +20,7 @@ def test_booking_takes_one_seat(client, flight_id):
     response = book(client, flight_id, "  Asha Rao  ")
     assert response.status_code == 201
     assert response.json() == {
-        "id": 1, "flight_id": flight_id, "passenger_name": "Asha Rao",
+        "id": 1, "flight_id": flight_id, "passenger_name": "Asha Rao", "seat_number": "1A",
     }
     assert seats(client) == [1, 9]
 
@@ -77,4 +77,5 @@ def test_full_flight_can_be_booked_after_a_cancel(client, flight_id):
 
 @pytest.mark.parametrize("bad_id", ["abc", 0, 2**63])
 def test_bad_booking_id(client, bad_id):
+    assert client.get(f"/bookings/{bad_id}").status_code == 422
     assert client.delete(f"/bookings/{bad_id}").status_code == 422

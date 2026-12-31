@@ -25,6 +25,18 @@ class FlightFullError(AppError):
     status_code = 409
 
 
+class SeatTakenError(AppError):
+    status_code = 409
+
+
+class RequestConflictError(AppError):
+    status_code = 409
+
+
+class InvalidSeatError(AppError):
+    status_code = 422
+
+
 def handle_app_error(request: Request, error: AppError) -> JSONResponse:
     return JSONResponse({"detail": error.detail}, status_code=error.status_code)
 

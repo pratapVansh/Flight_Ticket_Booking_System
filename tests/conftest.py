@@ -1,3 +1,13 @@
+import os
+
+# Before any app import, and stronger than .env: tests never open the real database.
+os.environ.update(
+    DATABASE_URL="sqlite:///:memory:",
+    API_HOST="localhost",
+    API_PORT="8000",
+    FRONTEND_URL="http://localhost:3000",
+)
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine

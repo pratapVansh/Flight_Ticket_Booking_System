@@ -5,7 +5,8 @@ from sqlalchemy import pool
 
 from alembic import context
 
-from app.database import DATABASE_URL
+from app.config import DATABASE_URL
+import app.database  # noqa: F401  Turns foreign keys on.
 from app.models import Base
 
 # this is the Alembic Config object, which provides

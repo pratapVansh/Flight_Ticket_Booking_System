@@ -23,7 +23,7 @@ router = APIRouter(prefix="/flights", tags=["flights"])
     "/", response_model=FlightRead, status_code=201, operation_id="create_flight"
 )
 def create_flight(flight: FlightCreate, db: Annotated[Session, Depends(get_db)]):
-    return service.create_flight(db, flight.code, flight.total_seats)
+    return service.create_flight(db, flight.code, flight.total_seats, flight.details)
 
 
 @router.get("/", response_model=list[FlightRead], operation_id="list_flights")
@@ -48,4 +48,6 @@ def list_flights(
 def book_flight(
     id: RowId, booking: BookingCreate, db: Annotated[Session, Depends(get_db)]
 ):
-    return booking_service.book_seat(db, id, booking.passenger_name)
+    return booking_service.book_seat(
+        db, id, booking.passenger_name, booking.seat_number, booking.request_id
+    )

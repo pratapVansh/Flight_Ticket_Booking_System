@@ -15,7 +15,10 @@ def test_add_and_list(client):
     assert client.get("/flights/").json() == []
     response = add(client, "  AI101  ", 100)
     assert response.status_code == 201
-    flight = {"id": 1, "code": "AI101", "total_seats": 100, "available_seats": 100}
+    flight = {
+        "id": 1, "code": "AI101", "total_seats": 100, "available_seats": 100,
+        "details": None, "seat_columns": [["A", "B"], ["C", "D"]], "taken_seats": [],
+    }
     assert response.json() == flight
     assert client.get("/flights/").json() == [flight]
 

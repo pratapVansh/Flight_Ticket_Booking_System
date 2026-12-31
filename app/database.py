@@ -1,9 +1,7 @@
-from pathlib import Path
-
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import sessionmaker
 
-DATABASE_URL = f"sqlite:///{Path(__file__).resolve().parent.parent / 'flights.db'}"
+from app.config import DATABASE_URL
 
 
 # Listens on the Engine class, so test databases enforce foreign keys too.
