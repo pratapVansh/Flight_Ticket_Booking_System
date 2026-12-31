@@ -11,11 +11,6 @@ export async function listFlights(code, signal) {
   return response.data;
 }
 
-export async function addFlight(code, totalSeats) {
-  const response = await api.post("/flights/", { code, total_seats: totalSeats });
-  return response.data;
-}
-
 export async function bookSeat(flightId, passengerName) {
   const response = await api.post(`/flights/${flightId}/book`, {
     passenger_name: passengerName,
