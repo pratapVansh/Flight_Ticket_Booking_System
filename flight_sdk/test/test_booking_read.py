@@ -37,13 +37,15 @@ class TestBookingRead(unittest.TestCase):
             return BookingRead(
                 id = 56,
                 flight_id = 56,
-                passenger_name = ''
+                passenger_name = '',
+                seat_number = ''
             )
         else:
             return BookingRead(
                 id = 56,
                 flight_id = 56,
                 passenger_name = '',
+                seat_number = '',
         )
         """
 

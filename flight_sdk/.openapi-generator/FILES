@@ -1,6 +1,7 @@
 .github/workflows/python.yml
 .gitignore
 .gitlab-ci.yml
+.openapi-generator-ignore
 .travis.yml
 README.md
 docs/BookingCreate.md
@@ -37,4 +38,13 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_booking_create.py
+test/test_booking_read.py
+test/test_bookings_api.py
+test/test_error_response.py
+test/test_flight_create.py
+test/test_flight_details_create.py
+test/test_flight_details_read.py
+test/test_flight_read.py
+test/test_flights_api.py
 tox.ini

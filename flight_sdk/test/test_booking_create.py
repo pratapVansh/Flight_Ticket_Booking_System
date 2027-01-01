@@ -35,7 +35,9 @@ class TestBookingCreate(unittest.TestCase):
         model = BookingCreate()
         if include_optional:
             return BookingCreate(
-                passenger_name = '0'
+                passenger_name = '0',
+                seat_number = '0',
+                request_id = '0'
             )
         else:
             return BookingCreate(

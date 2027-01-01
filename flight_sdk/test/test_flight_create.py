@@ -36,7 +36,13 @@ class TestFlightCreate(unittest.TestCase):
         if include_optional:
             return FlightCreate(
                 code = '0',
-                total_seats = 1.0
+                total_seats = 1.0,
+                details = flight_sdk.models.flight_details_create.FlightDetailsCreate(
+                    origin = '0', 
+                    destination = '0', 
+                    departure_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    arrival_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    fare = 1.0, )
             )
         else:
             return FlightCreate(

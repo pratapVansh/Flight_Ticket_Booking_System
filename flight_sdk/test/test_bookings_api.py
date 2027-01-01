@@ -33,6 +33,13 @@ class TestBookingsApi(unittest.TestCase):
         """
         pass
 
+    def test_get_booking(self) -> None:
+        """Test case for get_booking
+
+        Get Booking
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

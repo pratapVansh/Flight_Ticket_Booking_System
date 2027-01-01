@@ -38,7 +38,23 @@ class TestFlightRead(unittest.TestCase):
                 id = 56,
                 code = '',
                 total_seats = 56,
-                available_seats = 56
+                available_seats = 56,
+                details = flight_sdk.models.flight_details_read.FlightDetailsRead(
+                    origin = '', 
+                    origin_code = '', 
+                    destination = '', 
+                    destination_code = '', 
+                    departure_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    arrival_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    fare = 56, ),
+                seat_columns = [
+                    [
+                        ''
+                        ]
+                    ],
+                taken_seats = [
+                    ''
+                    ]
             )
         else:
             return FlightRead(
@@ -46,6 +62,22 @@ class TestFlightRead(unittest.TestCase):
                 code = '',
                 total_seats = 56,
                 available_seats = 56,
+                details = flight_sdk.models.flight_details_read.FlightDetailsRead(
+                    origin = '', 
+                    origin_code = '', 
+                    destination = '', 
+                    destination_code = '', 
+                    departure_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    arrival_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    fare = 56, ),
+                seat_columns = [
+                    [
+                        ''
+                        ]
+                    ],
+                taken_seats = [
+                    ''
+                    ],
         )
         """
 
