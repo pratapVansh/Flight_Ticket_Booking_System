@@ -97,6 +97,41 @@ npm run dev
 </details>
 
 <details>
+<summary><b>Set up and start on Mac or Linux</b></summary>
+
+The challenge asks for Windows scripts, so Mac and Linux use these commands.
+
+Set up once, in the project folder:
+
+```bash
+cp .env.example .env
+cp frontend/.env.example frontend/.env
+python3 -m venv env
+source env/bin/activate
+python -m pip install -r requirements.txt
+python -m alembic upgrade head
+python -m app.seed
+cd frontend
+npm install
+```
+
+Start the backend, in the project folder:
+
+```bash
+source env/bin/activate
+python main.py
+```
+
+Start the frontend, in a second window:
+
+```bash
+cd frontend
+npm start
+```
+
+</details>
+
+<details>
 <summary><b>Settings (.env)</b></summary>
 
 The settings are in two `.env` files. Git ignores them, and only the `.env.example` files are shared. Without a `.env` file, the default values apply. Restart the app after a change.
