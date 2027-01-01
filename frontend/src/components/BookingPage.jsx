@@ -261,6 +261,11 @@ export default function BookingPage({
     onForget();
   }
 
+  let action = STEPS[step].action;
+  if (busy) action = "Booking";
+  else if (unconfirmed) action = "Try again";
+  else if (full) action = "Fully booked";
+
   let notice = message;
   if (attempt?.status === "late") {
     notice = "Still confirming your booking. Keep this page open.";
@@ -374,7 +379,9 @@ export default function BookingPage({
           seat={seat}
           message={notice}
           waiting={busy || otherPending}
-          action={busy ? "Booking" : unconfirmed ? "Try again" : STEPS[step].action}
+          action={action}
+          busy={busy}
+          full={full && !locked}
           // The unconfirmed booking itself may have filled the flight.
           disabled={busy || (full && !unconfirmed) || (otherPending && step === REVIEW)}
         />

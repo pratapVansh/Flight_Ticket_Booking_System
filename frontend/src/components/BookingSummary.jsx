@@ -5,7 +5,16 @@ import Trip from "./Trip.jsx";
 
 // Beside the steps on wide screens, and a bar at the bottom on phones. Its button
 // submits the form of the current step.
-export default function BookingSummary({ flight, seat, message, waiting, action, disabled }) {
+export default function BookingSummary({
+  flight,
+  seat,
+  message,
+  waiting,
+  action,
+  busy,
+  disabled,
+  full,
+}) {
   const { code, details } = flight;
   return (
     <aside className="card summary" aria-label="Your booking">
@@ -51,11 +60,17 @@ export default function BookingSummary({ flight, seat, message, waiting, action,
         form="step-form"
         className="button"
         disabled={disabled}
+        aria-busy={busy}
         // The second click of a double-click would already answer the next step.
         onClick={(event) => event.detail > 1 && event.preventDefault()}
       >
         {action}
       </button>
+      {full && (
+        <a className="link-button" href="#flights">
+          See other flights
+        </a>
+      )}
     </aside>
   );
 }
